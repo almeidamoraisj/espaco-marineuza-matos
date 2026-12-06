@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#592B40">
+    <meta name="description" content="Conheça os serviços de estética e bem-estar do Espaço Marineuza Matos e solicite um horário pelo WhatsApp.">
+    <title>Espaço Marineuza Matos | Estética &amp; Bem-estar</title>
+    <link rel="icon" href="logo-marineuza-matos.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+    <header id="inicio">
+      <div class="shell bar">
+        <a class="brand" href="#inicio">
+          <span class="brand-symbol" aria-hidden="true"></span>
+          <span>Marineuza Matos<small>ESTÉTICA &amp; BEM-ESTAR</small></span>
+        </a>
+        <nav aria-label="Navegação principal">
+
+          <a href="#agendamento">Agendamento</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+
+      <section class="hero" aria-labelledby="titulo">
+        <div class="shell hero-grid">
+          <div class="intro">
+            <p class="eyebrow">Espaço Marineuza Matos</p>
+            <h1 id="titulo">Um tempo para<br><em>cuidar de você.</em></h1>
+            <p>Da beleza do olhar aos cuidados com o corpo, encontre seu momento de estética e bem-estar.</p>
+            <div class="hero-actions">
+              <a class="button gold" href="#agendamento">Agendar Horário</a>
+              <a class="button button-outline" href="#servicos">Ver serviços</a>
+            </div>
+          </div>
+          <div class="portrait">
+            <div class="procedure-gallery" aria-hidden="true">
+              <img class="procedure-photo" src="ritual.jpg" alt="" fetchpriority="high">
+              <img class="procedure-photo procedure-photo--olhar" src="olhar.jpg" alt="" fetchpriority="low" decoding="async">
+              <img class="procedure-photo procedure-photo--drenagem" src="drenagem.jpg" alt="" fetchpriority="low" decoding="async">
+              <img class="procedure-photo procedure-photo--depilacao" src="depilacao.jpg" alt="" fetchpriority="low" decoding="async">
+            </div>
+            <div class="seal brand-symbol" aria-hidden="true">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicos" class="services shell" aria-labelledby="servicos-titulo">
+        <div class="section-head">
+          <p class="eyebrow">Serviços</p>
+          <h2 id="servicos-titulo">Do olhar ao corpo</h2>
+        </div>
+        <div class="cards">
+          <article>
+            <span class="glyph" aria-hidden="true">✦</span>
+            <h3>Cílios e sobrancelhas</h3>
+            <p>Cuidados para valorizar seu olhar e realçar seus traços.</p>
+          </article>
+          <article>
+            <span class="glyph" aria-hidden="true">✦</span>
+            <h3>Massagem modeladora</h3>
+            <p>Massagem corporal com manobras firmes, voltada ao contorno do corpo.</p>
+          </article>
+          <article>
+            <span class="glyph" aria-hidden="true">✦</span>
+            <h3>Drenagem linfática</h3>
+            <p>Massagem manual com movimentos suaves e ritmados.</p>
+          </article>
+          <article>
+            <span class="glyph" aria-hidden="true">✦</span>
+            <h3>Depilação feminina e masculina</h3>
+            <p>Envie uma mensagem para consultar as áreas atendidas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="agendamento" class="contact" aria-labelledby="agendamento-titulo">
+        <div class="shell contact-inner">
+          <img class="full-logo" src="logo-marineuza-matos.png" width="240" height="240" alt="Espaço Marineuza Matos — Estética &amp; Bem-estar" loading="lazy">
+          <h2 id="agendamento-titulo">Agende seu atendimento</h2>
+          <p>Escolha um serviço, uma data e um horário de preferência. Os horários são consultados na agenda e o espaço confirma pelo WhatsApp.</p>
+          <p class="booking-hours">Segunda a sexta, das 14h às 21h<br>Sábado, das 8h às 18h</p>
+
+          <form id="booking-form" class="booking-form" hidden>
+            <label for="booking-service">Serviço</label>
+            <select id="booking-service" required>
+              <option value="">Selecione um serviço</option>
+              <option>Cílios e sobrancelhas</option>
+              <option>Massagem modeladora</option>
+              <option>Drenagem linfática</option>
+              <option>Depilação feminina</option>
+              <option>Depilação masculina</option>
+            </select>
+
+            <label for="booking-date">Data</label>
+            <input id="booking-date" type="date" required aria-describedby="booking-status">
+
+            <label for="booking-time">Horário de preferência</label>
+            <select id="booking-time" required disabled>
+              <option value="">Escolha uma data primeiro</option>
+            </select>
+            <p id="booking-status" role="status"></p>
+
+            <button class="button wine" type="submit" disabled>Solicitar pelo WhatsApp</button>
+          </form>
+
+          <a id="booking-direct" class="button wine" href="https://wa.me/5566992195784">Conversar no WhatsApp</a>
+          <a class="profile" href="https://www.instagram.com/marineuzamatos1/" target="_blank" rel="noopener noreferrer">@marineuzamatos1</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer">
+        <span>Espaço Marineuza Matos</span>
+        <a href="#inicio">Voltar ao início</a>
+      </div>
+    </footer>
+    <script src="agendamento.js" defer></script>
+  </body>
+</html>

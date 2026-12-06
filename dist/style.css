@@ -1,0 +1,535 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* Paleta e tipografia da marca */
+
+:root {
+  --wine: #592b40;
+  --gold: #c5a572;
+  --nude: #dcc2b3;
+  --ivory: #f8f3eb;
+  --ink: #292325;
+  --display: "Playfair Display",Georgia,serif;
+  --body: "DM Sans",system-ui,sans-serif;
+}
+
+/* Estilos gerais e navegação por teclado */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 1rem/1.6 var(--body);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .28em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+/* O atalho fica visível quando recebe foco pelo teclado. */
+.skip {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  background: var(--ivory);
+  color: var(--ink);
+  padding: .6rem 1rem;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.shell {
+  width: min(100% - 2.5rem,72rem);
+  margin-inline: auto;
+}
+
+/* Cabeçalho e navegação principal */
+
+header {
+  background: var(--ivory);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  min-height: 5rem;
+}
+
+.brand {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--wine);
+  font: 500 clamp(1rem,4.1vw,1.55rem)/1.15 var(--display);
+}
+
+/* Exibe só o símbolo enquanto a imagem ainda contém a assinatura completa. */
+.brand-symbol {
+  display: block;
+  flex: none;
+  width: 2.65rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nude) url("logo-marineuza-matos.png") 47% 0% / 99% auto no-repeat;
+}
+
+.brand small {
+  display: block;
+  margin-top: .35rem;
+  font: 700 .6rem/1.2 var(--body);
+  letter-spacing: .11em;
+}
+
+nav {
+  display: flex;
+  gap: clamp(.6rem,3vw,2rem);
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--wine);
+}
+
+nav a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Abertura da página */
+
+.hero {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 68% 17%,#743d55,var(--wine) 62%);
+  color: var(--ivory);
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2.25rem;
+  padding-block: 3.65rem 2.7rem;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.hero .eyebrow {
+  color: #e4c79d;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(2.65rem,10vw,5.25rem);
+  letter-spacing: -.045em;
+}
+
+h1 em {
+  color: #e8cda5;
+  font-weight: 400;
+}
+
+.intro > p:not(.eyebrow) {
+  max-width: 30rem;
+  margin: 1.4rem 0 1.65rem;
+  color: #faeee9;
+}
+
+/* Botões e ações da abertura */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: .75rem 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+/* Os botões dividem a mesma linha, inclusive no celular. */
+.hero-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(.375rem, 2vw, .75rem);
+  max-width: 23rem;
+}
+
+.hero-actions .button {
+  padding-inline: clamp(.375rem, 2vw, 1rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.button-outline {
+  border-color: var(--gold);
+  color: var(--ivory);
+}
+
+.button-outline:hover {
+  background: #ffffff14;
+}
+
+.gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.gold:hover {
+  background: #e4c79d;
+}
+
+.wine {
+  background: var(--wine);
+  color: var(--ivory);
+}
+
+.wine:hover {
+  background: #723852;
+}
+
+/* Moldura da foto e selo da marca */
+
+.portrait {
+  position: relative;
+  max-width: 31rem;
+  width: 100%;
+  justify-self: center;
+  padding: .55rem;
+  border: 1px solid #c5a57290;
+  border-radius: 48% 48% .2rem .2rem / 40% 40% .2rem .2rem;
+}
+
+.procedure-gallery {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.3;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--nude);
+}
+
+.procedure-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+}
+
+/* A foto Ritual fica na base. As demais entram em ordem, a cada seis segundos. */
+.procedure-photo:not(:first-child) {
+  opacity: 0;
+  animation: show-procedure 24s linear infinite;
+  animation-delay: var(--photo-delay);
+}
+
+.procedure-photo--olhar {
+  --photo-delay: 5s;
+}
+
+.procedure-photo--drenagem {
+  --photo-delay: 11s;
+}
+
+.procedure-photo--depilacao {
+  --photo-delay: 17s;
+}
+
+.procedure-gallery:hover .procedure-photo {
+  animation-play-state: paused;
+}
+
+@keyframes show-procedure {
+  0%, 33.333%, 100% {
+    opacity: 0;
+  }
+
+  /* A foto anterior continua visível até a seguinte completar a entrada. */
+  4.167%, 29.167% {
+    opacity: 1;
+  }
+}
+
+/* Na última troca, o desvanecimento revela a foto Ritual novamente. */
+.procedure-photo--depilacao:not(:first-child) {
+  animation-name: show-last-procedure;
+}
+
+@keyframes show-last-procedure {
+  0%, 29.167%, 100% {
+    opacity: 0;
+  }
+
+  4.167%, 25% {
+    opacity: 1;
+  }
+}
+
+.seal {
+  position: absolute;
+  bottom: -1.2rem;
+  right: 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 100%;
+  width: 4.3rem;
+}
+
+/* Lista de serviços */
+
+.services {
+  padding-block: 3.75rem 4.2rem;
+}
+
+.section-head {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: clamp(2.25rem,7.4vw,3.8rem);
+  letter-spacing: -.04em;
+  color: var(--wine);
+}
+
+.cards {
+  display: grid;
+  border-top: 1px solid var(--nude);
+}
+
+article {
+  border-bottom: 1px solid var(--nude);
+  padding: 1.45rem 0;
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  gap: .45rem;
+}
+
+article h3 {
+  font-size: 1.45rem;
+  color: var(--wine);
+}
+
+article p {
+  grid-column: 2;
+  margin: 0;
+}
+
+.glyph {
+  color: var(--wine);
+  line-height: 1.55;
+}
+
+/* Agendamento e contato */
+
+.contact {
+  background: var(--nude);
+  text-align: center;
+}
+
+.contact-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding-block: 3rem 3.5rem;
+}
+
+.contact-inner p {
+  margin: 0;
+  max-width: 29rem;
+}
+
+.booking-hours {
+  font-weight: 600;
+}
+
+.booking-form {
+  width: min(100%, 28rem);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border-radius: .4rem;
+  background: var(--ivory);
+  text-align: left;
+}
+
+.booking-form label {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--wine);
+  font-weight: 700;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-bottom: .85rem;
+  padding: .5rem;
+  border: 1px solid var(--wine);
+  border-radius: 3px;
+  background: var(--ivory);
+  color: var(--ink);
+  font: inherit;
+}
+
+.booking-form .button {
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-form .button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+#booking-status:not(:empty) {
+  margin-bottom: .85rem;
+  color: var(--wine);
+}
+
+#booking-direct[hidden] {
+  display: none;
+}
+
+.full-logo {
+  width: min(100%,13rem);
+  height: auto;
+  border-radius: .4rem;
+  border: 1px solid #592b4040;
+}
+
+.profile {
+  font-weight: 700;
+  color: var(--wine);
+  min-height: 44px;
+  display: grid;
+  align-items: center;
+}
+
+/* Rodapé */
+
+footer {
+  background: var(--wine);
+  color: var(--ivory);
+}
+
+.footer {
+  min-height: 5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  font-size: .875rem;
+}
+
+/* Ajustes para telas estreitas */
+
+@media (max-width: 365px) {
+  .shell {
+    width: calc(100% - 1.5rem);
+  }
+
+  .brand .brand-symbol {
+    width: 2rem;
+  }
+
+  .brand {
+    gap: .3rem;
+  }
+
+  nav {
+    font-size: .8rem;
+  }
+}
+
+/* Abertura e serviços em duas colunas nas telas mais largas */
+
+@media (min-width: 45rem) {
+  .hero-grid {
+    grid-template-columns: 1.08fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 4.2rem;
+  }
+
+  .procedure-gallery {
+    aspect-ratio: 1.15;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cards article:nth-child(odd) {
+    padding-right: 1.7rem;
+    border-right: 1px solid var(--nude);
+  }
+
+  .cards article:nth-child(even) {
+    padding-left: 1.7rem;
+  }
+
+  .services {
+    padding-block: 5rem;
+  }
+
+  .contact-inner {
+    padding-block: 4rem;
+  }
+}
+
+/* Respeita a preferência do visitante por movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .procedure-photo:not(:first-child) {
+    animation: none;
+  }
+}

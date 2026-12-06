@@ -1,0 +1,15 @@
+Agenda do Espaço Marineuza Matos
+
+Para rodar a agenda, use Node.js 24 e preencha duracoes.json com a duração de cada serviço em minutos. Um serviço com valor null fica disponível apenas para consulta direta pelo WhatsApp.
+
+Na pasta extraída, inicie o servidor com node agenda.mjs. Abra http://localhost:8787. Na hospedagem, aponte o site para este servidor e mantenha o arquivo agenda.sqlite em disco persistente. Clientes precisam usar a mesma agenda.
+
+Um pedido bloqueia o período solicitado por 20 minutos. O cliente recebe um código e envia o pedido para o WhatsApp. Antes de responder que confirmou, registre o código na agenda, na mesma máquina e pasta do servidor:
+
+  node agenda.mjs confirmar CODIGO
+
+O horário só deve ser confirmado ao cliente se a agenda aceitar o código. Se ele já tiver vencido, consulte a disponibilidade novamente. Para liberar um pedido pendente ou confirmado:
+
+  node agenda.mjs cancelar CODIGO
+
+A prévia em arquivo local serve para conferir a página. A consulta e o bloqueio de horários precisam do servidor em execução.
