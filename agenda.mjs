@@ -1,8 +1,8 @@
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
-import { createReadStream, readFileSync } from "node:fs";
+import { createReadStream, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { backup, DatabaseSync } from "node:sqlite";
 
 const services = [
   "Cílios e sobrancelhas",
@@ -21,6 +21,22 @@ const databasePath = volumePath
   ? join(volumePath, "agenda.sqlite")
   : new URL("./agenda.sqlite", import.meta.url);
 const database = new DatabaseSync(databasePath);
+// Cópia de segurança consistente no volume, antes de qualquer migração.
+if (volumePath) {
+  const savedPath = join(volumePath, "agenda-pre-admin-2026-12-11.sqlite");
+  if (!existsSync(savedPath)) {
+    await backup(database, savedPath);
+  }
+  const saved = new DatabaseSync(savedPath, { readOnly: true });
+  try {
+    const integrity = saved.prepare("PRAGMA integrity_check").get()?.integrity_check;
+    if (integrity !== "ok") throw new Error("Backup SQLite inválido");
+    const count = saved.prepare("SELECT COUNT(*) AS total FROM reservations").get().total;
+    console.log(`Backup da agenda validado: ${savedPath}; registros: ${count}`);
+  } finally {
+    saved.close();
+  }
+}
 database.exec(`
   PRAGMA busy_timeout = 5000;
   CREATE TABLE IF NOT EXISTS reservations (
