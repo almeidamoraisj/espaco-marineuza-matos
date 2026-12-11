@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { createReadStream, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 const services = [
@@ -11,7 +12,15 @@ const services = [
   "Depilação masculina",
 ];
 const settings = JSON.parse(readFileSync(new URL("./duracoes.json", import.meta.url), "utf8"));
-const database = new DatabaseSync(new URL("./agenda.sqlite", import.meta.url));
+const volumePath = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+if (process.env.RAILWAY_ENVIRONMENT_ID && !volumePath) {
+  throw new Error("Anexe um volume persistente ao serviço antes de iniciar a agenda.");
+}
+
+const databasePath = volumePath
+  ? join(volumePath, "agenda.sqlite")
+  : new URL("./agenda.sqlite", import.meta.url);
+const database = new DatabaseSync(databasePath);
 database.exec(`
   PRAGMA busy_timeout = 5000;
   CREATE TABLE IF NOT EXISTS reservations (
@@ -98,6 +107,11 @@ const files = {
 async function handle(request, response) {
   const url = new URL(request.url, "http://localhost");
   const { pathname, searchParams } = url;
+  if (pathname === "/health" && request.method === "GET") {
+    database.prepare("SELECT 1").get();
+    return json(response, 200, { ok: true });
+  }
+
   if (pathname === "/api/horarios" && request.method === "GET") {
     const service = searchParams.get("servico");
     const day = searchParams.get("data");
