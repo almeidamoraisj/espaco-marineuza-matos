@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#592B40">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Minha agenda | Marineuza Matos</title>
+  <link rel="icon" href="/logo-marineuza-matos.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+    :root {--wine:#592b40;--gold:#c5a572;--ivory:#f8f3eb;--ink:#292325;--nude:#dcc2b3}
+    * {box-sizing:border-box}
+    body {margin:0;color:var(--ink);background:var(--ivory);font:15px/1.55 "DM Sans",sans-serif}
+    h1,h2 {font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;color:var(--wine)}
+    h1 {font-size:clamp(26px,6vw,36px)} h2 {font-size:24px}
+    button,input,select {font:inherit} button {cursor:pointer}
+    button:disabled {opacity:.55;cursor:not-allowed}
+    a {color:var(--wine)}
+    :focus-visible {outline:3px solid var(--gold);outline-offset:2px}
+    .layout {max-width:740px;margin:auto;padding:22px 16px 52px}
+    .top {display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:27px}
+    .identity {display:flex;align-items:center;gap:10px;text-decoration:none}
+    .identity img {width:47px;height:47px;object-fit:cover;border-radius:50%}
+    .identity strong {display:block;font:23px/1.1 "Playfair Display",serif;color:var(--wine);font-weight:400}
+    .identity small {font-size:10px;letter-spacing:.11em;color:#7a6a68}
+    .panel {border:1px solid #e8dfd5;background:#fff;border-radius:14px;padding:20px;box-shadow:0 8px 24px #4722380a}
+    #login {max-width:420px;margin:58px auto}
+    .hint {color:#786e6d;margin:6px 0 18px}
+    .field {display:grid;gap:5px;margin-bottom:15px;font-weight:600;color:#54474c}
+    .field input,.field select {width:100%;background:#fff;border:1px solid #d9ceca;border-radius:8px;padding:12px 13px;color:var(--ink);min-height:46px}
+    .btn {border-radius:8px;padding:12px 16px;min-height:44px;border:1px solid var(--wine);background:var(--wine);color:#fff;font-weight:600}
+    .btn.secondary {background:transparent;color:var(--wine);border-color:var(--gold)}
+    .btn.small {min-height:38px;padding:8px 10px;font-size:13px}
+    .btn.danger {border-color:#b34c53;color:#9e3038;background:#fff}
+    .wide {width:100%}
+    .row {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    .between {justify-content:space-between}
+    .muted {color:#7e7371}
+    .message {min-height:20px;color:var(--wine);margin-top:12px}
+    .heading {margin-bottom:20px}
+    .date-bar {display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .date-bar input {min-height:44px;border:1px solid #d9ceca;border-radius:8px;padding:8px 10px;background:#fff;flex:1}
+    .appointments {display:grid;gap:11px}
+    .appointment {padding:17px;border:1px solid #e6dcd5;border-radius:12px;background:#fff}
+    .appointment-top {display:flex;gap:12px;align-items:center}
+    .time {font-size:21px;font-weight:700;color:var(--wine);min-width:64px}
+    .client {font-weight:700;flex:1}
+    .pill {border-radius:20px;padding:3px 9px;font-size:11px;white-space:nowrap;color:#7c5b18;background:#fff0cc}
+    .pill.confirmed {background:#e7efe6;color:#32643a}
+    .detail {margin:6px 0 12px;color:#786e6d;font-size:13px}
+    .actions {display:flex;gap:8px;flex-wrap:wrap}
+    .actions a {display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+    .empty {text-align:center;padding:34px 10px;color:#7e7371}
+    .divider {border-top:1px solid #eee5df;margin:21px 0}
+    .extra {margin-top:17px}
+    #manual[hidden], #login[hidden], #agenda[hidden] {display:none}
+    .footer-note {font-size:12px;color:#7a6a68;margin-top:22px;text-align:center}
+    @media (max-width:400px) {.identity strong{font-size:19px}.top{gap:6px}.panel{padding:16px}.actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="top">
+      <a class="identity" href="/" aria-label="Voltar para o site">
+        <img src="/logo-marineuza-matos.png" alt="">
+        <span><strong>Marineuza Matos</strong><small>MINHA AGENDA</small></span>
+      </a>
+      <button type="button" id="logout" class="btn secondary small" hidden>Sair</button>
+    </header>
+
+    <section id="login" class="panel">
+      <h1>Entrar na agenda</h1>
+      <p class="hint">Acesso exclusivo do estúdio.</p>
+      <form id="login-form">
+        <label class="field">Senha
+          <input id="password" type="password" autocomplete="current-password" required autofocus>
+        </label>
+        <button type="submit" class="btn wide">Entrar</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <main id="agenda" hidden>
+      <div class="heading row between">
+        <div><h1>Minha agenda</h1><span class="muted">Consulte e organize seus atendimentos.</span></div>
+        <button type="button" id="manual-toggle" class="btn small">+ Agendar</button>
+      </div>
+      <section id="manual" class="panel" hidden>
+        <h2>Novo horário</h2>
+        <p class="hint">Registre diretamente um atendimento já combinado.</p>
+        <form id="manual-form">
+          <label class="field">Nome da cliente<input id="client" required maxlength="100" autocomplete="name"></label>
+          <label class="field">WhatsApp<input id="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="(66) 99999-9999"></label>
+          <label class="field">Procedimento
+            <select id="service" required>
+              <option value="">Selecione</option>
+              <option>Cílios e sobrancelhas</option>
+              <option>Massagem modeladora</option>
+              <option>Drenagem linfática</option>
+              <option>Depilação feminina</option>
+              <option>Depilação masculina</option>
+            </select>
+          </label>
+          <label class="field">Horário disponível<select id="slot" required disabled><option value="">Selecione um procedimento</option></select></label>
+          <button type="submit" class="btn wide">Salvar na agenda</button>
+        </form>
+        <p id="manual-message" class="message" role="status"></p>
+      </section>
+      <div class="divider"></div>
+      <label class="date-bar"><strong>Dia</strong><input type="date" id="day" aria-label="Selecionar dia da agenda"></label>
+      <div id="appointments" class="appointments" aria-live="polite"></div>
+      <p id="agenda-message" class="message" role="status"></p>
+    </main>
+    <p class="footer-note">Espaço Marineuza Matos · Agenda online</p>
+  </div>
+  <script>
+    "use strict";
+    const q = (selector) => document.querySelector(selector);
+    const day = q("#day"), list = q("#appointments"), message = q("#agenda-message");
+    const manual = q("#manual"), manualMessage = q("#manual-message");
+    const clock = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Cuiaba",year:"numeric",month:"2-digit",day:"2-digit"});
+    function studioToday() {
+      const p = Object.fromEntries(clock.formatToParts(new Date()).map((x)=>[x.type,x.value]));
+      return p.year+"-"+p.month+"-"+p.day;
+    }
+    function hh(minutes) {return String(Math.floor(minutes/60)).padStart(2,"0")+":"+String(minutes%60).padStart(2,"0")}
+    function el(tag,content,cls) {
+      const node=document.createElement(tag);
+      if(content!=null) node.textContent=content;
+      if(cls) node.className=cls;
+      return node;
+    }
+    async function api(path,method="GET",data) {
+      const response=await fetch(path,{method,credentials:"same-origin",headers:data?{"Content-Type":"application/json"}:{},body:data?JSON.stringify(data):undefined});
+      let result={};
+      try{result=await response.json()}catch{}
+      if(response.status===401 && path!=="/admin/api/login") showLogin();
+      if(!response.ok) throw new Error(result.error||"Não foi possível concluir a operação.");
+      return result;
+    }
+    function showLogin(){
+      q("#agenda").hidden=true;q("#logout").hidden=true;q("#login").hidden=false;
+    }
+    function showAgenda(){
+      q("#login").hidden=true;q("#agenda").hidden=false;q("#logout").hidden=false;
+      refresh();
+    }
+    function makeButton(text,handler,style="secondary"){
+      const button=el("button",text,"btn small "+style);
+      button.type="button";button.addEventListener("click",handler);return button;
+    }
+    function calendarFile(r) {
+      const dt=(r.day||"").replaceAll("-","");
+      const start=dt+"T"+hh(r.start).replace(":","")+"00";
+      const end=dt+"T"+hh(r.end).replace(":","")+"00";
+      const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z/,"Z");
+      const safe=(value)=>String(value||"").replace(/[\\,;]/g," ").replace(/\r?\n/g," ");
+      const title=safe("Atendimento - "+(r.name||r.service||"Estúdio"));
+      const content=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Marineuza Matos//Agenda//PT-BR","BEGIN:VEVENT",
+        "UID:"+r.code+"@marineuzamatos","DTSTAMP:"+stamp,
+        "DTSTART;TZID=America/Cuiaba:"+start,"DTEND;TZID=America/Cuiaba:"+end,
+        "SUMMARY:"+title,"DESCRIPTION:"+safe(r.service||"Atendimento"),
+        "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Lembrete de atendimento","TRIGGER:-PT30M",
+        "END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+      const url=URL.createObjectURL(new Blob([content],{type:"text/calendar;charset=utf-8"}));
+      const a=document.createElement("a");a.href=url;a.download="agendamento-"+r.code+".ics";
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
+    async function act(path,r,question) {
+      if(!window.confirm(question))return;
+      try{await api(path,"POST",{code:r.code});message.textContent="Agenda atualizada.";await refresh()}
+      catch(error){message.textContent=error.message}
+    }
+    function render(rows) {
+      list.replaceChildren();
+      if(!rows.length){list.append(el("div","Nenhum agendamento para este dia.","panel empty"));return}
+      rows.forEach((r)=>{
+        const card=el("article",null,"appointment");
+        const top=el("div",null,"appointment-top");
+        top.append(el("span",hh(r.start),"time"),el("span",r.name||"Reserva antiga (sem nome)","client"));
+        top.append(el("span",r.status,"pill"+(r.status==="Confirmado"?" confirmed":"")));
+        card.append(top,el("div",(r.service||"Procedimento não registrado")+" · "+hh(r.start)+"–"+hh(r.end),"detail"));
+        const actions=el("div",null,"actions");
+        const raw=(r.phone||"").replace(/\D/g,"");
+        if(raw){
+          const a=el("a","WhatsApp","btn small secondary");a.target="_blank";a.rel="noopener noreferrer";
+          a.href="https://wa.me/"+(raw.startsWith("55")?raw:"55"+raw);actions.append(a);
+        }
+        if(r.status==="Pendente"){
+          actions.append(makeButton("Confirmar",()=>act("/admin/api/confirmar",r,"Confirmar este horário?"),""));
+        }
+        actions.append(makeButton("Lembrete",()=>calendarFile(r)));
+        actions.append(makeButton("Cancelar",()=>act("/admin/api/cancelar",r,"Cancelar este agendamento e liberar o horário?"),"danger"));
+        card.append(actions);list.append(card);
+      });
+    }
+    async function refresh() {
+      message.textContent="Carregando agenda…";
+      try{const data=await api("/admin/api/reservas?data="+encodeURIComponent(day.value));render(data.reservations);message.textContent=""}
+      catch(error){message.textContent=error.message}
+    }
+    async function slots() {
+      const select=q("#slot");select.replaceChildren(new Option("Escolha um horário",""));select.disabled=true;
+      if(!q("#service").value)return;
+      try{
+        const params=new URLSearchParams({servico:q("#service").value,data:day.value});
+        const data=await api("/api/horarios?"+params);
+        data.slots.forEach((n)=>select.add(new Option(hh(n),n)));
+        select.disabled=!data.slots.length;
+        manualMessage.textContent=data.slots.length?"":"Não há horários livres para este dia.";
+      }catch(error){manualMessage.textContent=error.message}
+    }
+    q("#login-form").addEventListener("submit",async(event)=>{
+      event.preventDefault();q("#login-message").textContent="Verificando…";
+      const button=event.currentTarget.querySelector("button");button.disabled=true;
+      try{await api("/admin/api/login","POST",{password:q("#password").value});q("#password").value="";q("#login-message").textContent="";showAgenda()}
+      catch(error){q("#login-message").textContent=error.message}
+      finally{button.disabled=false}
+    });
+    q("#logout").addEventListener("click",async()=>{try{await api("/admin/api/logout","POST",{})}catch{}showLogin()});
+    q("#manual-toggle").addEventListener("click",()=>{manual.hidden=!manual.hidden;if(!manual.hidden)slots()});
+    q("#service").addEventListener("change",slots);
+    day.addEventListener("change",()=>{refresh();if(!manual.hidden)slots()});
+    q("#manual-form").addEventListener("submit",async(event)=>{
+      event.preventDefault();const button=event.currentTarget.querySelector("button");button.disabled=true;
+      try{
+        await api("/admin/api/reservas","POST",{name:q("#client").value,phone:q("#phone").value,
+          service:q("#service").value,day:day.value,start:Number(q("#slot").value)});
+        event.currentTarget.reset();manual.hidden=true;manualMessage.textContent="";message.textContent="Horário registrado.";
+        await refresh();
+      }catch(error){manualMessage.textContent=error.message;await slots()}
+      finally{button.disabled=false}
+    });
+    day.value=studioToday();
+    api("/admin/api/me").then(showAgenda).catch(showLogin);
+  </script>
+</body>
+</html>

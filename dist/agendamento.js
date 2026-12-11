@@ -1,5 +1,7 @@
 const form = document.querySelector("#booking-form");
 const service = document.querySelector("#booking-service");
+const clientName = document.querySelector("#booking-name");
+const clientPhone = document.querySelector("#booking-phone");
 const date = document.querySelector("#booking-date");
 const time = document.querySelector("#booking-time");
 const status = document.querySelector("#booking-status");
@@ -72,10 +74,12 @@ time.addEventListener("change", () => {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (sending || !service.value || !date.value || !time.value) return;
+  if (!clientName.reportValidity() || !clientPhone.reportValidity()) return;
 
-  const request = { service: service.value, day: date.value, start: Number(time.value) };
+  const request = { service: service.value, day: date.value, start: Number(time.value),
+    name: clientName.value.trim(), phone: clientPhone.value.replace(/\D/g, "") };
   sending = true;
-  for (const field of [service, date, time, submit]) field.disabled = true;
+  for (const field of [service, date, time, clientName, clientPhone, submit]) field.disabled = true;
   status.textContent = "Verificando se o horário continua livre…";
 
   try {
@@ -93,7 +97,7 @@ form.addEventListener("submit", async (event) => {
 
     const { code } = await response.json();
     const formattedDate = request.day.split("-").reverse().join("/");
-    const message = `Olá! Gostaria de confirmar o pedido ${code} para ${request.service} em ${formattedDate}, às ${formatTime(request.start)}.`;
+    const message = `Olá! Gostaria de confirmar o agendamento ${code}.\nNome: ${request.name}\nWhatsApp: ${request.phone}\nProcedimento: ${request.service}\nData: ${formattedDate}\nHorário: ${formatTime(request.start)}.`;
     const destination = new URL(directLink.href);
     destination.searchParams.set("text", message);
     status.textContent = `Pedido ${code}. Horário reservado por 20 minutos para confirmação no WhatsApp.`;
@@ -104,6 +108,8 @@ form.addEventListener("submit", async (event) => {
     sending = false;
     service.disabled = false;
     date.disabled = false;
+    clientName.disabled = false;
+    clientPhone.disabled = false;
     if (time.value) {
       time.disabled = false;
       submit.disabled = false;

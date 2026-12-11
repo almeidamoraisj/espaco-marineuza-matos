@@ -533,3 +533,8 @@ footer {
     animation: none;
   }
 }
+
+/* Acesso discreto e elegante à agenda da proprietária */
+nav a.admin-entry { display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid var(--gold);border-radius:6px;min-height:40px;padding:.45rem .85rem;font-size:.85rem;line-height:1.2;text-decoration:none;white-space:nowrap }
+nav a.admin-entry:hover {background:#c5a57220;text-decoration:none}
+.booking-privacy{font-size:.74rem;line-height:1.45;opacity:.82;margin:.5rem 0 0}
