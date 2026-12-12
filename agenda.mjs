@@ -3,6 +3,7 @@ import { randomUUID, createHmac, scryptSync, timingSafeEqual } from "node:crypto
 import { createReadStream, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { backup, DatabaseSync } from "node:sqlite";
+import { setupPush } from "./push.mjs";
 
 // Agenda única: mesmo SQLite da landing page, sem dependências externas.
 const services = [
@@ -44,6 +45,7 @@ for (const column of ["client_name", "phone", "service"]) {
   if (!existing.has(column)) database.exec("ALTER TABLE reservations ADD COLUMN " + column + " TEXT");
 }
 
+const push = setupPush(database);
 const conflicts = database.prepare(
   "SELECT 1 FROM reservations WHERE day = ? AND start < ? AND end > ? AND (expires IS NULL OR expires > ?) LIMIT 1"
 );
@@ -169,6 +171,10 @@ function sameOrigin(request) {
 }
 
 const files = {
+  "/admin/manifest.webmanifest": ["admin.webmanifest", "application/manifest+json"],
+  "/admin/sw.js": ["admin-sw.js", "text/javascript; charset=utf-8"],
+  "/admin/push.js": ["admin-push.js", "text/javascript; charset=utf-8"],
+  "/admin/icon.svg": ["admin-icon.svg", "image/svg+xml"],
   "/": ["index.html", "text/html; charset=utf-8"],
   "/index.html": ["index.html", "text/html; charset=utf-8"],
   "/style.css": ["style.css", "text/css; charset=utf-8"],
@@ -210,6 +216,10 @@ async function handle(request, response) {
       return json(response, 200, { ok: true }, { "Set-Cookie": adminCookie(expiry) });
     }
     if (!isAdmin(request)) return json(response, 401, { error: "Faça login para continuar." });
+    if(pathname==="/admin/api/push/key" && request.method==="GET")return json(response,200,{key:push.key});
+    if(pathname==="/admin/api/push/subscribe" && request.method==="POST"){const s=await readJSON(request);if(!push.valid(s))return json(response,400,{error:"Dispositivo incompatível"});push.subscribe(s);return json(response,200,{ok:true})}
+    if(pathname==="/admin/api/push/remove" && request.method==="POST"){const s=await readJSON(request);push.remove(typeof s?.endpoint==="string"?s.endpoint:"");return json(response,200,{ok:true})}
+    if(pathname==="/admin/api/push/test" && request.method==="POST"){const s=await readJSON(request);if(!push.valid(s))return json(response,400,{});const ok=await push.test(s,{title:"Marineuza Matos",body:"Notificação de teste recebida!",tag:"test"});return json(response,ok?200:502,{ok,error:ok?undefined:"Não foi possível enviar a notificação"})}
     if (pathname === "/admin/api/me" && request.method === "GET") return json(response, 200, { ok: true });
     if (pathname === "/admin/api/logout" && request.method === "POST") {
       return json(response, 200, { ok: true }, { "Set-Cookie": adminCookie(null) });
@@ -279,6 +289,7 @@ if (import.meta.main) {
     console.log(result.changes ? "Horário liberado." : "Código desconhecido.");
     process.exitCode = result.changes ? 0 : 1;
   } else if (!command) {
+    push.start();
     createServer((request, response) => {
       handle(request, response).catch((error) => {
         console.error(error);
