@@ -180,6 +180,8 @@ const files = {
   "/style.css": ["style.css", "text/css; charset=utf-8"],
   "/agendamento.js": ["agendamento.js", "text/javascript; charset=utf-8"],
   "/logo-marineuza-matos.png": ["logo-marineuza-matos.png", "image/png"],
+  "/icone-192.png": ["icone-192.png", "image/png"],
+  "/icone-512.png": ["icone-512.png", "image/png"],
   "/ritual.jpg": ["ritual.jpg", "image/jpeg"],
   "/olhar.jpg": ["olhar.jpg", "image/jpeg"],
   "/drenagem.jpg": ["drenagem.jpg", "image/jpeg"],
