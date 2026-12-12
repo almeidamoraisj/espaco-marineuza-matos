@@ -220,6 +220,7 @@ async function handle(request, response) {
     if(pathname==="/admin/api/push/key" && request.method==="GET")return json(response,200,{key:push.key});
     if(pathname==="/admin/api/push/subscribe" && request.method==="POST"){const s=await readJSON(request);if(!push.valid(s))return json(response,400,{error:"Dispositivo incompatível"});push.subscribe(s);return json(response,200,{ok:true})}
     if(pathname==="/admin/api/push/remove" && request.method==="POST"){const s=await readJSON(request);push.remove(typeof s?.endpoint==="string"?s.endpoint:"");return json(response,200,{ok:true})}
+    if(pathname==="/admin/api/push/schedule" && request.method==="POST"){const s=await readJSON(request);if(!push.valid(s))return json(response,400,{error:"Dispositivo incompatível"});push.schedule(s);return json(response,200,{ok:true})}
     if(pathname==="/admin/api/push/test" && request.method==="POST"){const s=await readJSON(request);if(!push.valid(s))return json(response,400,{});const ok=await push.test(s,{title:"Marineuza Matos",body:"Notificação de teste recebida!",tag:"test"});return json(response,ok?200:502,{ok,error:ok?undefined:"Não foi possível enviar a notificação"})}
     if (pathname === "/admin/api/me" && request.method === "GET") return json(response, 200, { ok: true });
     if (pathname === "/admin/api/logout" && request.method === "POST") {
