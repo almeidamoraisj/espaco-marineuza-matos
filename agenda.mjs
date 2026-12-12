@@ -184,6 +184,8 @@ const files = {
   "/icone-512.png": ["icone-512.png", "image/png"],
   "/icone-transparente-192.png": ["icone-transparente-192.png", "image/png"],
   "/icone-transparente-512.png": ["icone-transparente-512.png", "image/png"],
+  "/icone-maskable-192.png": ["icone-maskable-192.png", "image/png"],
+  "/icone-maskable-512.png": ["icone-maskable-512.png", "image/png"],
   "/ritual.jpg": ["ritual.jpg", "image/jpeg"],
   "/olhar.jpg": ["olhar.jpg", "image/jpeg"],
   "/drenagem.jpg": ["drenagem.jpg", "image/jpeg"],
