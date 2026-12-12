@@ -132,7 +132,7 @@
       return node;
     }
     async function api(path,method="GET",data) {
-      const response=await fetch(path,{method,credentials:"same-origin",headers:data?{"Content-Type":"application/json"}:{},body:data?JSON.stringify(data):undefined});
+      const response=await fetch(path,{method,cache:"no-store",credentials:"same-origin",headers:data?{"Content-Type":"application/json"}:{},body:data?JSON.stringify(data):undefined});
       let result={};
       try{result=await response.json()}catch{}
       if(response.status===401 && path!=="/admin/api/login") showLogin();
@@ -201,10 +201,12 @@
         card.append(actions);list.append(card);
       });
     }
+    let refreshVersion=0;
     async function refresh() {
+      const version=++refreshVersion, selected=day.value;
       message.textContent="Carregando agenda…";
-      try{const data=await api("/admin/api/reservas?data="+encodeURIComponent(day.value));render(data.reservations);message.textContent=""}
-      catch(error){message.textContent=error.message}
+      try{const data=await api("/admin/api/reservas?data="+encodeURIComponent(selected));if(version!==refreshVersion||day.value!==selected)return;render(data.reservations);message.textContent=""}
+      catch(error){if(version===refreshVersion)message.textContent=error.message}
     }
     async function slots() {
       const select=q("#slot");select.replaceChildren(new Option("Escolha um horário",""));select.disabled=true;
@@ -229,11 +231,11 @@
     q("#service").addEventListener("change",slots);
     day.addEventListener("change",()=>{refresh();if(!manual.hidden)slots()});
     q("#manual-form").addEventListener("submit",async(event)=>{
-      event.preventDefault();const button=event.currentTarget.querySelector("button");button.disabled=true;
+      event.preventDefault();const form=event.currentTarget;const button=form.querySelector("button");button.disabled=true;
       try{
         await api("/admin/api/reservas","POST",{name:q("#client").value,phone:q("#phone").value,
           service:q("#service").value,day:day.value,start:Number(q("#slot").value)});
-        event.currentTarget.reset();manual.hidden=true;manualMessage.textContent="";message.textContent="Horário registrado.";
+        form.reset();manual.hidden=true;manualMessage.textContent="";message.textContent="Horário registrado.";
         await refresh();
       }catch(error){manualMessage.textContent=error.message;await slots()}
       finally{button.disabled=false}
