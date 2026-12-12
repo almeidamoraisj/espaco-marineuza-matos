@@ -194,7 +194,8 @@ async function handle(request, response) {
     database.prepare("SELECT 1").get();
     return json(response, 200, { ok: true });
   }
-  if (pathname === "/admin" || pathname === "/admin/") {
+  if (pathname === "/admin" && request.method === "GET") { response.writeHead(302, {Location:"/admin/", "Cache-Control":"no-store"}); return response.end(); }
+  if (pathname === "/admin/") {
     return request.method === "GET" ? serve(response, "admin.html", "text/html; charset=utf-8") : json(response, 405, {});
   }
 
