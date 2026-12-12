@@ -190,7 +190,13 @@
         if(r.status==="Pendente"){
           actions.append(makeButton("Confirmar",()=>act("/admin/api/confirmar",r,"Confirmar este horário?"),""));
         }
-        actions.append(makeButton("Lembrete",()=>calendarFile(r)));
+        const calendar=el("a","Lembrete","btn small secondary");
+        const date=r.day.replaceAll("-","");
+        const stamp=(n)=>date+"T"+hh(n).replace(":","")+"00";
+        const params=new URLSearchParams({action:"TEMPLATE",text:"Atendimento - "+(r.name||"Estúdio"),dates:stamp(r.start)+"/"+stamp(r.end),ctz:"America/Cuiaba",details:r.service||"Atendimento"});
+        calendar.href="https://calendar.google.com/calendar/render?"+params;
+        calendar.target="_blank";calendar.rel="noopener noreferrer";
+        actions.append(calendar,makeButton("Arquivo .ics",()=>calendarFile(r)));
         actions.append(makeButton("Cancelar",()=>act("/admin/api/cancelar",r,"Cancelar este agendamento e liberar o horário?"),"danger"));
         card.append(actions);list.append(card);
       });
